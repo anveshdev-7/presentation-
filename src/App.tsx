@@ -17,6 +17,7 @@ export default function App() {
   const [[index, dir], setState] = useState<[number, number]>([0, 1])
   const [scale, setScale] = useState(1)
   const [full, setFull] = useState(false)
+  const [showIntro, setShowIntro] = useState(true)
   const total = slides.length
 
   const go = useCallback(
@@ -31,6 +32,11 @@ export default function App() {
   const toggleFull = useCallback(() => {
     if (document.fullscreenElement) document.exitFullscreen?.()
     else document.documentElement.requestFullscreen?.().catch(() => {})
+  }, [])
+
+  useEffect(() => {
+    const introTimer = window.setTimeout(() => setShowIntro(false), 1800)
+    return () => window.clearTimeout(introTimer)
   }, [])
 
   useEffect(() => {
@@ -82,6 +88,33 @@ export default function App() {
 
   return (
     <div className="fixed inset-0 flex items-center justify-center overflow-hidden bg-paper">
+      <AnimatePresence>
+        {showIntro && (
+          <motion.div
+            key="creator-intro"
+            initial={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            transition={{ duration: 0.45 }}
+            className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-8 bg-[#F7F7F5]"
+          >
+            <motion.img
+              src="./anveshdev-logo.webp"
+              alt="Anvesh Dev logo"
+              initial={{ opacity: 0, y: 12, scale: 0.96 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              transition={{ duration: 0.55, ease: EASE }}
+              className="h-32 w-32 rounded-2xl object-contain"
+            />
+            <div className="text-center">
+              <p className="text-[22px] font-medium tracking-[0.02em] text-[#151515]">Designed &amp; built by</p>
+              <p className="mt-2 text-[28px] font-semibold tracking-[0.04em] text-[#151515]">Anvesh Nikam</p>
+            </div>
+            <div className="mt-2 h-[3px] w-28 overflow-hidden rounded-full bg-[#E2E2DF]">
+              <motion.div className="h-full w-full origin-left bg-[#315EF5]" initial={{ scaleX: 0 }} animate={{ scaleX: 1 }} transition={{ duration: 1.45, ease: 'easeInOut' }} />
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
       <div
         className="relative shrink-0 overflow-hidden bg-paper"
         style={{ width: W, height: H, transform: `scale(${scale})`, transformOrigin: 'center center' }}
