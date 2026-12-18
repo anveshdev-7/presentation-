@@ -67,7 +67,7 @@ function Intro() {
 
 /* ───────────── 02 — THE HYPHEN ───────────── */
 function Hyphen() {
-  const words = ['post-office', 'well-respected', 'editor-in-chief', 'self-esteem']
+  const words = ['sugar-free', 'user-friendly', 'part-time', 'long-term']
   const offsets = [0, 100, 20, 120]
   return (
     <div className="absolute inset-0">
@@ -86,7 +86,7 @@ function Hyphen() {
         </Reveal>
         <Reveal delay={0.25}>
           <p className="mt-10 text-[54px] font-medium leading-[1.15] tracking-tight">
-            A hyphen is used for <span className="text-cobalt">compound words</span>.
+            A hyphen joins words to create <span className="text-cobalt">clear compound terms</span>.
           </p>
         </Reveal>
       </div>
@@ -209,9 +209,9 @@ function Ellipsis() {
 /* ───────────── 05 — USES OF ELLIPSIS ───────────── */
 function Uses() {
   const items = [
-    'One of the main usages of ellipses is for showing trailing of thought, usually in poetry and drama.',
-    'Ellipses can be used to indicate hesitation.',
-    'Ellipses can indicate changes of mood and thoughts.',
+    'To show that a thought is fading or being left unfinished.',
+    'To show a pause when someone is unsure what to say.',
+    'To create suspense before an important reveal.',
   ]
   return (
     <div className="absolute inset-0">
@@ -245,7 +245,7 @@ function Uses() {
 
 /* ───────────── 06 — EXAMPLE ───────────── */
 function Example() {
-  const before = ['He', 'said,', '“We', 'will', 'reach', 'early', 'tomorrow', 'morning', 'but', 'what']
+  const before = ['I', 'checked', 'the', 'message', 'again,', 'looked', 'at', 'the', 'clock', 'and', 'then']
   const step = 0.2
   const t0 = 0.9
   const tEnd = t0 + before.length * step
@@ -314,7 +314,7 @@ function Example() {
       <Reveal delay={tEnd + 1.5} className="absolute">
         <div className="absolute flex items-center gap-8 border-t-2 border-ink pt-8" style={{ left: 84, top: 760, width: 1560 }}>
           <p className="text-[44px] font-medium leading-[1.2] tracking-tight">
-            The ellipsis shows the <span className="text-cobalt">trailing of a thought</span> and leaves the sentence unfinished.
+            The ellipsis creates <span className="text-cobalt">suspense</span> by pausing before the final thought.
           </p>
         </div>
       </Reveal>
@@ -323,6 +323,43 @@ function Example() {
 }
 
 /* ───────────── 07 — CONCLUSION ───────────── */
+function Questions() {
+  const questions = [
+    'Which version is correctly written: “eco friendly” or “eco-friendly”?',
+    'What feeling can an ellipsis create at the end of a sentence?',
+  ]
+  return (
+    <div className="absolute inset-0">
+      <Backdrop glow={{ x: 1580, y: 560, size: 1000 }} circle={{ x: 600, y: 850, size: 1050 }} lines={[820, 1640]} />
+      <div className="absolute" style={{ left: 84, top: 175 }}>
+        <Reveal>
+          <h2 className={`text-[172px] ${H1}`}>
+            Quick <span className="text-cobalt">Check.</span>
+          </h2>
+        </Reveal>
+        <Reveal delay={0.2}>
+          <p className="mt-8 text-[48px] font-medium tracking-tight text-[#4B5563]">Two questions to test what you learned.</p>
+        </Reveal>
+      </div>
+      <div className="absolute flex flex-col gap-14" style={{ left: 84, right: 120, top: 470 }}>
+        {questions.map((question, i) => (
+          <motion.div
+            key={question}
+            className="flex items-start gap-10 border-t-2 border-ink pt-8"
+            initial={{ opacity: 0, y: 34 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.8, ease: EASE, delay: 0.65 + i * 0.35 }}
+          >
+            <span className="text-[112px] font-extrabold leading-none tracking-[-0.06em] text-cobalt">0{i + 1}</span>
+            <p className="max-w-[1450px] text-[58px] font-semibold leading-[1.2] tracking-[-0.035em]">{question}</p>
+          </motion.div>
+        ))}
+      </div>
+    </div>
+  )
+}
+
+/* ───────────── 08 — CONCLUSION ───────────── */
 function Conclusion() {
   return (
     <div className="absolute inset-0">
@@ -379,4 +416,4 @@ function Conclusion() {
   )
 }
 
-export const slides = [Intro, Hyphen, Breaking, Ellipsis, Uses, Example, Conclusion]
+export const slides = [Intro, Hyphen, Breaking, Ellipsis, Uses, Example, Questions, Conclusion]
