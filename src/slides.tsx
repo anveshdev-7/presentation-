@@ -156,9 +156,9 @@ function Breaking() {
       </Reveal>
 
       <div className="absolute flex flex-col gap-3" style={{ left: 84, top: 470 }}>
-        <Word a="after" b="life" offset={0} delay={1.0} />
-        <Word a="after" b="effect" offset={240} delay={1.7} />
-        <Word a="dis" b="courage" offset={90} delay={2.4} />
+        <Word a="re" b="enter" offset={0} delay={1.0} />
+        <Word a="co" b="owner" offset={240} delay={1.7} />
+        <Word a="ex" b="student" offset={90} delay={2.4} />
       </div>
     </div>
   )
@@ -245,7 +245,7 @@ function Uses() {
 
 /* ───────────── 06 — EXAMPLE ───────────── */
 function Example() {
-  const before = ['I', 'checked', 'the', 'message', 'again,', 'looked', 'at', 'the', 'clock', 'and', 'then']
+  const before = ['I', 'opened', 'the', 'door,', 'heard', 'a', 'sound,', 'and', 'then', 'wondered']
   const step = 0.2
   const t0 = 0.9
   const tEnd = t0 + before.length * step
